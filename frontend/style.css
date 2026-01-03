@@ -1,40 +1,207 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 40px;
-  background: #f7f7f7;
+/* ===== Global ===== */
+* {
+  box-sizing: border-box;
 }
 
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #f4f7fb, #eef2f7);
+  color: #1f2937;
+}
+
+/* ===== Container ===== */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Header ===== */
+header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #555;
+}
+
+/* ===== Sections ===== */
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+/* ===== Input ===== */
 textarea {
   width: 100%;
-  height: 160px;
-  padding: 10px;
-  font-size: 14px;
+  height: 140px;
+  padding: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
 }
 
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+
+/* ===== Button ===== */
 button {
-  margin-top: 10px;
-  padding: 10px 16px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 22px;
   font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
   cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    opacity 0.15s ease;
 }
 
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+}
+
+button:active {
+  transform: none;
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== Results ===== */
+.results-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+#results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== Result Cards ===== */
 .result {
-  margin: 8px 0;
-  padding: 10px;
-  border-radius: 5px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  animation: fadeIn 0.25s ease-out;
 }
 
+.result span:first-child {
+  max-width: 75%;
+}
+
+/* ===== Status Styles ===== */
 .verified {
-  background: #d4edda;
-  color: #155724;
+  background: #e6f7ec;
+  border-left: 6px solid #22c55e;
+  color: #14532d;
 }
 
 .suspicious {
-  background: #fff3cd;
-  color: #856404;
+  background: #fff7e6;
+  border-left: 6px solid #f59e0b;
+  color: #78350f;
 }
 
 .fake {
-  background: #f8d7da;
-  color: #721c24;
+  background: #fdecea;
+  border-left: 6px solid #ef4444;
+  color: #7f1d1d;
+}
+
+/* ===== Score Badge ===== */
+.score {
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 14px;
+  min-width: 52px;
+  text-align: center;
+}
+
+/* ===== Hint ===== */
+.hint {
+  margin-top: 20px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #4b5563;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+  .container {
+    margin: 16px;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  textarea {
+    height: 120px;
+  }
+
+  .result {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
 }

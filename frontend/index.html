@@ -1,26 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>AI Citation Verifier</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Citation Verifier</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
 
-  <h1>AI Citation Verifier</h1>
-  <p>Paste AI‑generated text with citations below</p>
+  <body>
+    <div class="container">
+      <header>
+        <h1>AI Citation Verifier</h1>
+        <p class="subtitle">
+          Detects fake, suspicious, and verifiable citations in AI-generated
+          content.
+        </p>
+      </header>
 
-  <textarea id="inputText" placeholder="Example:
+      <div class="section input-section">
+        <textarea
+          id="inputText"
+          placeholder="Example:
 Transformers were introduced in 2017 [1]
 
-[1] Attention Is All You Need, 2017"></textarea>
+[1] Attention Is All You Need, 2017"
+        ></textarea>
 
-  <br />
-  <button id="verifyButton">Verify</button>
+        <button id="verifyBtn">Verify Citations</button>
+      </div>
 
-  <h2>Results</h2>
-  <div id="results"></div>
+      <div class="section results-section">
+        <div class="results-title">Verification Results</div>
+        <div id="results"></div>
+      </div>
 
-  <script src="script.js"></script>
-</body>
+      <p class="hint">
+        ⚠️ Results are conservative by design — partial matches are flagged as
+        suspicious to prevent false trust.
+      </p>
+    </div>
+  </body>
 </html>
