@@ -1,69 +1,112 @@
-async function verifyText() {
-  const text = document.getElementById("inputText").value;
-  const resultsDiv = document.getElementById("results");
-  const button = document.querySelector("button");
+console.log("script.js loaded");
+function debounce(fn, delay = 400) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
 
-  // Prevent empty input
-  if (!text.trim()) {
-    resultsDiv.innerHTML = "⚠️ Please paste some text with citations.";
+document.addEventListener("DOMContentLoaded", () => {
+  // ---------- ELEMENTS ----------
+  const verifyBtn = document.getElementById("verifyBtn");
+  const inputText = document.getElementById("inputText");
+  const resultsDiv = document.getElementById("results");
+  const toggleBtn = document.getElementById("themeToggle");
+
+  if (!verifyBtn || !inputText || !resultsDiv || !toggleBtn) {
+    console.error("One or more required elements not found");
     return;
   }
 
-  // Disable button to avoid multiple rapid clicks
-  button.disabled = true;
-  button.innerText = "Verifying...";
+  // ---------- VERIFY FUNCTION ----------
+  async function verifyText() {
+    const text = inputText.value;
 
-  // Reset results area cleanly
-  resultsDiv.innerHTML = "<em>Checking citations…</em>";
-
-  try {
-    const response = await fetch("http://127.0.0.1:8000/verify", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ text })
-    });
-
-    const data = await response.json();
-
-    // Clear previous results
-    resultsDiv.innerHTML = "";
-
-    // Safety check
-    if (!data.results || data.results.length === 0) {
-      resultsDiv.innerHTML = "⚠️ No citations detected.";
+    if (!text.trim()) {
+      resultsDiv.innerHTML = "⚠️ Please paste some text with citations.";
       return;
     }
 
-    // Render each citation result
-    data.results.forEach(item => {
-      const div = document.createElement("div");
-      div.classList.add("result");
+    verifyBtn.classList.add("loading");
+    verifyBtn.disabled = true;
 
-      if (item.status === "Verified") div.classList.add("verified");
-      else if (item.status === "Suspicious") div.classList.add("suspicious");
-      else div.classList.add("fake");
+    resultsDiv.innerHTML = "<em>Checking citations…</em>";
 
-      div.innerHTML = `
-        <strong>${item.citation}</strong><br/>
-        Status: <b>${item.status}</b><br/>
-        Trust Score: ${item.score}
-      `;
+    try {
+      const response = await fetch("http://127.0.0.1:8000/verify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text })
+      });
 
-      resultsDiv.appendChild(div);
-    });
+      const data = await response.json();
+      resultsDiv.innerHTML = "";
 
-  } catch (err) {
-    resultsDiv.innerHTML = "❌ Error connecting to backend";
-    console.error(err);
-  } finally {
-    // Re-enable button after request completes
-    button.disabled = false;
-    button.innerText = "Verify";
+      if (!data.results || data.results.length === 0) {
+        resultsDiv.innerHTML = "⚠️ No citations detected.";
+        return;
+      }
+
+      data.results.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("result");
+
+        if (item.status === "Verified") div.classList.add("verified");
+        else if (item.status === "Suspicious") div.classList.add("suspicious");
+        else div.classList.add("fake");
+
+        div.innerHTML = `
+          <div>
+            <strong>${item.citation}</strong><br />
+            Status: <b>${item.status}</b>
+          </div>
+          <div class="score">${item.score}</div>
+        `;
+
+        resultsDiv.appendChild(div);
+      });
+
+    } catch (err) {
+      console.error(err);
+      resultsDiv.innerHTML = "❌ Error connecting to backend.";
+    } finally {
+        verifyBtn.classList.remove("loading");
+        verifyBtn.disabled = false;
+
+    }
   }
-}
 
-document
-  .getElementById("verifyButton")
-  .addEventListener("click", verifyText);
+    const debouncedVerify = debounce(verifyText, 500);
+    verifyBtn.addEventListener("click", debouncedVerify);
+
+    inputText.addEventListener("keydown", (e) => {
+        const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+        if (isCtrlOrCmd && e.key === "Enter") {
+            e.preventDefault();
+
+            if (!verifyBtn.disabled) {
+                debouncedVerify();
+            }
+  }
+});
+
+  // ---------- THEME TOGGLE ----------
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        document.body.classList.add("dark");
+        toggleBtn.textContent = "☀️";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const isDark = document.body.classList.contains("dark");
+        toggleBtn.textContent = isDark ? "☀️" : "🌙";
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+});

@@ -10,12 +10,19 @@
 
   <body>
     <div class="container">
-      <header>
-        <h1>AI Citation Verifier</h1>
-        <p class="subtitle">
-          Detects fake, suspicious, and verifiable citations in AI-generated
-          content.
-        </p>
+      <header class="header">
+        <div>
+          <h1>AI Citation Verifier</h1>
+          <p class="subtitle">
+            Detects fake, suspicious, and verifiable citations in AI-generated
+            content.
+          </p>
+        </div>
+
+        <!-- Dark mode toggle -->
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          🌙
+        </button>
       </header>
 
       <div class="section input-section">
@@ -27,7 +34,13 @@ Transformers were introduced in 2017 [1]
 [1] Attention Is All You Need, 2017"
         ></textarea>
 
-        <button id="verifyBtn">Verify Citations</button>
+        <p class="shortcut-hint">Ctrl + Enter to verify</p>
+
+        <button id="verifyBtn">
+  <span class="btn-text">Verify Citations</span>
+  <span class="spinner hidden"></span>
+</button>
+
       </div>
 
       <div class="section results-section">
