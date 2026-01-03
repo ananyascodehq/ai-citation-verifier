@@ -12,6 +12,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def root():
+    return {"status": "Backend is running"}
+
+
 @app.post("/verify", response_model=VerifyResponse)
 def verify(req: VerifyRequest):
     results = verify_citations(req.text)
