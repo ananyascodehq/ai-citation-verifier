@@ -5,6 +5,7 @@ class CitationResult(BaseModel):
     citation: str
     score: int
     status: str
+    reason: str
 
 class VerifyRequest(BaseModel):
     text: str

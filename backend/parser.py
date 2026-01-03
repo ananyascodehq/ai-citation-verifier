@@ -1,29 +1,29 @@
 import re
 
-def extract_citations(text):
+def extract_citations(text: str):
     """
-    Extract citations of the form:
+    Extract references like:
     [1] Attention Is All You Need, 2017
     """
 
     citations = []
 
-    pattern = r"\[(\d+)\]\s*(.+?),\s*(\d{4})"
-    matches = re.findall(pattern, text)
+    pattern = r"\[\d+\]\s*([^\n,]+),\s*(\d{4})"
+    matches = re.findall(pattern, text, re.IGNORECASE)
 
-    for match in matches:
-        citation_id, title, year = match
-
-        # 🔥 IMPORTANT FIX: clean title
-        clean_title = title.replace("[", "").replace("]", "").strip()
-
+    for title, year in matches:
         citations.append({
-            "id": citation_id,
-            "title": clean_title,
-            "year": year
+            "raw": f"{title}, {year}",
+            "title": normalize_title(title),
+            "year": int(year)
         })
 
     return citations
+
+
+def normalize_title(title: str) -> str:
+    return re.sub(r"[^a-z0-9\s]", "", title.lower()).strip()
+
 
 # Regex explanation:
 # \[(\d+)\]      -> citation number like [1]
