@@ -59,12 +59,14 @@ document.addEventListener("DOMContentLoaded", () => {
         else div.classList.add("fake");
 
         div.innerHTML = `
-          <div>
-            <strong>${item.citation}</strong><br />
-            Status: <b>${item.status}</b>
-          </div>
-          <div class="score">${item.score}</div>
-        `;
+  <div>
+    <strong>${item.citation}</strong><br/>
+    Status: <b>${item.status}</b><br/>
+    <span class="reason">${item.reason}</span>
+  </div>
+  <div class="score">${item.score}</div>
+`;
+
 
         resultsDiv.appendChild(div);
       });

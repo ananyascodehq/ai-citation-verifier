@@ -225,6 +225,15 @@ button.loading .spinner {
   max-width: 75%;
 }
 
+.reason {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+
 /* =========================
    STATUS STYLES
    ========================= */
